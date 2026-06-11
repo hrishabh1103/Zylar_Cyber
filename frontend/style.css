@@ -1,0 +1,387 @@
+:root {
+    /* Theme Colors (Default Dark / Enterprise) */
+    --bg-page: #0E1117;
+    --bg-sidebar: #0A0C10;
+    --bg-surface: #161B22;
+    --bg-surface-hover: #1F242C;
+    --bg-header: rgba(14, 17, 23, 0.85);
+    
+    /* Text Colors */
+    --text-main: #E6EDF3;
+    --text-muted: #8B949E;
+    --text-sidebar: #7D8590;
+    --text-sidebar-active: #E6EDF3;
+
+    /* Accents */
+    --brand-primary: #2F81F7;
+    --brand-primary-hover: #58A6FF;
+    --border-color: #30363D;
+    --border-color-light: #21262D;
+
+    /* Status Colors */
+    --color-blue: #58A6FF;
+    --color-red: #F85149;
+    --color-green: #3FB950;
+    --color-yellow: #D29922;
+    --color-purple: #BC8CFF;
+    --color-orange: #F0883E;
+
+    --font-base: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'SFMono-Regular', Consolas, "Liberation Mono", Menlo, monospace;
+    
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+    
+    --sidebar-width: 260px;
+}
+
+body.light-theme {
+    /* Light Theme Variables */
+    --bg-page: #F6F8FA;
+    --bg-sidebar: #F0F3F6;
+    --bg-surface: #FFFFFF;
+    --bg-surface-hover: #F6F8FA;
+    --bg-header: rgba(255, 255, 255, 0.85);
+    
+    --text-main: #1F2328;
+    --text-muted: #656D76;
+    --text-sidebar: #656D76;
+    --text-sidebar-active: #1F2328;
+
+    --brand-primary: #0969DA;
+    --brand-primary-hover: #0349B4;
+    --border-color: #D0D7DE;
+    --border-color-light: #E5E7EB;
+
+    --color-blue: #0969DA;
+    --color-red: #D1242F;
+    --color-green: #1A7F37;
+    --color-yellow: #9A6700;
+    --color-purple: #8250DF;
+    --color-orange: #BC4C00;
+    
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font-base);
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.5;
+    font-size: 14px;
+    overflow-x: hidden;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* -------------------------------
+   MODAL INIT OVERLAY
+---------------------------------- */
+#init-modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.modal {
+    background: var(--bg-surface);
+    width: 400px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.modal-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header h2 { font-size: 1.25rem; font-weight: 600; margin: 0; }
+
+.modal-body { padding: 1.5rem; text-align: center; }
+.modal-subtext { color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.5rem; margin-top: 0.5rem; }
+
+/* -------------------------------
+   BUTTONS
+---------------------------------- */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    font-family: var(--font-base); font-weight: 600;
+    cursor: pointer; border: 1px solid transparent;
+    padding: 0.6rem 1.2rem; font-size: 0.875rem;
+    border-radius: 6px; transition: all 0.2s ease;
+}
+
+.btn-small { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+.full-width { width: 100%; }
+
+.btn-primary { background-color: var(--brand-primary); color: #fff; }
+.btn-primary:hover { background-color: var(--brand-primary-hover); }
+
+.btn-outline { background-color: transparent; border-color: var(--border-color); color: var(--text-main); }
+.btn-outline:hover { background-color: var(--bg-surface-hover); border-color: var(--text-muted); }
+
+.icon-btn {
+    background: transparent; border: none; color: var(--text-muted);
+    font-size: 1.25rem; cursor: pointer; padding: 0.4rem;
+    border-radius: 6px; transition: all 0.2s ease;
+}
+.icon-btn:hover { color: var(--text-main); background: var(--bg-surface-hover); }
+
+/* -------------------------------
+   APP LAYOUT (Sidebar + Main)
+---------------------------------- */
+.app-layout { display: flex; min-height: 100vh; }
+
+/* -------------------------------
+   SIDEBAR
+---------------------------------- */
+.sidebar {
+    width: var(--sidebar-width); height: 100vh;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--border-color);
+    position: fixed; left: 0; top: 0;
+    display: flex; flex-direction: column;
+    z-index: 50;
+}
+
+.sidebar-header {
+    height: 64px; display: flex; align-items: center;
+    padding: 0 1.5rem; border-bottom: 1px solid var(--border-color-light);
+}
+
+.brand-logo {
+    width: 28px; height: 28px; background: var(--brand-primary);
+    color: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; margin-right: 0.75rem;
+}
+
+.brand-text { color: var(--text-main); font-weight: 600; font-size: 1.1rem; }
+
+.sidebar-nav { flex-grow: 1; padding: 1.5rem 1rem; overflow-y: auto; }
+
+.nav-section-title {
+    font-size: 0.75rem; font-weight: 600; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin-bottom: 0.75rem; margin-top: 1.5rem; padding: 0 0.5rem;
+}
+.sidebar-nav .nav-section-title:first-child { margin-top: 0; }
+
+.nav-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.6rem 0.8rem; color: var(--text-sidebar);
+    text-decoration: none; font-weight: 500; font-size: 0.9rem;
+    border-radius: 6px; transition: all 0.2s; margin-bottom: 0.25rem;
+}
+.nav-item i { font-size: 1.1rem; }
+
+.nav-item:hover { background-color: var(--bg-surface-hover); color: var(--text-sidebar-active); }
+.nav-item.active { background-color: var(--bg-surface); color: var(--text-sidebar-active); border: 1px solid var(--border-color); }
+
+.sidebar-footer { padding: 1rem; border-top: 1px solid var(--border-color-light); }
+
+.user-profile {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-top: 1rem; padding: 0.5rem;
+}
+.user-avatar {
+    width: 36px; height: 36px; background-color: var(--bg-surface);
+    border: 1px solid var(--border-color); color: var(--text-main);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600;
+}
+.user-info { display: flex; flex-direction: column; }
+.user-name { font-weight: 600; font-size: 0.875rem; color: var(--text-main); }
+.user-role { font-size: 0.75rem; color: var(--text-muted); }
+
+/* -------------------------------
+   MAIN CONTENT
+---------------------------------- */
+.main-content {
+    flex-grow: 1; margin-left: var(--sidebar-width);
+    display: flex; flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+.content-header {
+    height: 64px; background-color: var(--bg-header);
+    backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; position: sticky; top: 0; z-index: 40;
+}
+
+.header-search {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: var(--bg-surface); border: 1px solid var(--border-color);
+    padding: 0.4rem 0.8rem; border-radius: 6px; width: 300px;
+    color: var(--text-muted);
+}
+.header-search input {
+    background: transparent; border: none; outline: none;
+    color: var(--text-main); width: 100%; font-family: var(--font-base);
+}
+
+.header-actions { display: flex; align-items: center; gap: 1rem; }
+.status-badge {
+    display: flex; align-items: center; gap: 0.4rem;
+    background: var(--bg-surface); border: 1px solid var(--border-color);
+    padding: 0.3rem 0.6rem; border-radius: 20px; font-size: 0.75rem; font-weight: 500;
+}
+.status-indicator {
+    width: 6px; height: 6px; background-color: var(--color-green); border-radius: 50%;
+}
+
+.scroll-area { padding: 2rem; max-width: 1400px; margin: 0 auto; width: 100%; }
+
+/* Overview Banner */
+.overview-banner {
+    padding: 2rem; margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-page) 100%);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--brand-primary);
+}
+#page-title { font-size: 1.75rem; font-weight: 700; margin-bottom: 0.25rem; letter-spacing: -0.02em; }
+
+/* -------------------------------
+   BENTO GRID
+---------------------------------- */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.bento-card {
+    background: var(--bg-surface); border: 1px solid var(--border-color);
+    border-radius: 12px; padding: 1.5rem;
+    display: flex; flex-direction: column; position: relative; overflow: hidden;
+    box-shadow: var(--shadow-sm); transition: transform 0.2s, box-shadow 0.2s;
+}
+.bento-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+.bento-card.featured { grid-column: span 2; }
+.bento-card.table-span { grid-column: span 4; }
+
+.kpi-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.kpi-label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.kpi-header i { font-size: 1.5rem; }
+
+.kpi-val { font-size: 2.5rem; font-weight: 700; line-height: 1.1; z-index: 2; }
+.small-kpi .kpi-val { font-size: 2rem; margin-top: 0.5rem; }
+
+.text-blue { color: var(--color-blue); }
+.text-red { color: var(--color-red); }
+
+/* Decorative Sparkline Mocks */
+.kpi-chart-mockup {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; z-index: 1;
+    opacity: 0.15;
+}
+.blue-gradient { background: linear-gradient(180deg, transparent 0%, var(--color-blue) 100%); }
+.red-gradient { background: linear-gradient(180deg, transparent 0%, var(--color-red) 100%); }
+
+/* -------------------------------
+   PANELS & DATA TABLE
+---------------------------------- */
+.panel {
+    background: var(--bg-surface); border: 1px solid var(--border-color);
+    border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm);
+}
+
+.panel-header {
+    padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color);
+    background: rgba(0,0,0,0.02); display: flex; align-items: center; justify-content: space-between;
+}
+.panel-header h2 { font-size: 1.1rem; font-weight: 600; margin: 0; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+
+.panel-body { padding: 1.5rem; }
+.p-0 { padding: 0; }
+
+.data-table { width: 100%; border-collapse: collapse; text-align: left; }
+.data-table th, .data-table td { padding: 1rem 1.5rem; border-bottom: 1px solid var(--border-color-light); }
+
+.data-table th {
+    background-color: var(--bg-surface); color: var(--text-muted);
+    font-weight: 600; font-size: 0.75rem; text-transform: uppercase;
+    letter-spacing: 0.05em; position: sticky; top: 0; z-index: 2;
+}
+
+.data-table td { font-size: 0.875rem; color: var(--text-main); }
+.data-table tr:hover td { background-color: var(--bg-surface-hover); }
+
+.text-muted { color: var(--text-muted); }
+
+.risk-badge {
+    padding: 0.25rem 0.6rem; font-size: 0.75rem; font-weight: 600;
+    border-radius: 4px; display: inline-block; text-transform: uppercase; border: 1px solid transparent;
+}
+.risk-high { background: rgba(248, 81, 73, 0.1); color: var(--color-red); border-color: rgba(248, 81, 73, 0.4); }
+.risk-medium { background: rgba(210, 153, 34, 0.1); color: var(--color-yellow); border-color: rgba(210, 153, 34, 0.4); }
+.risk-low { background: rgba(63, 185, 80, 0.1); color: var(--color-green); border-color: rgba(63, 185, 80, 0.4); }
+
+/* -------------------------------
+   SLIDING DRAWER (Simulation Sandbox)
+---------------------------------- */
+.drawer-panel {
+    position: fixed; top: 0; right: -450px; width: 450px; height: 100vh;
+    background: var(--bg-surface); border-left: 1px solid var(--border-color);
+    box-shadow: -4px 0 24px rgba(0,0,0,0.2); z-index: 200;
+    transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex; flex-direction: column;
+}
+.drawer-panel.open { right: 0; }
+
+.drawer-header {
+    padding: 1.5rem; border-bottom: 1px solid var(--border-color);
+    display: flex; justify-content: space-between; align-items: center;
+}
+.drawer-header h2 { font-size: 1.25rem; font-weight: 600; margin: 0; }
+
+.drawer-body { padding: 1.5rem; flex-grow: 1; overflow-y: auto; }
+
+#drawer-overlay {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(0,0,0,0.5); backdrop-filter: blur(2px);
+    z-index: 150; display: none; opacity: 0; transition: opacity 0.3s;
+}
+#drawer-overlay.open { display: block; opacity: 1; }
+
+.sim-help { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6; }
+.sim-help code {
+    background: var(--bg-surface-hover); border: 1px solid var(--border-color-light);
+    padding: 0.1rem 0.3rem; border-radius: 4px; font-family: var(--font-mono); color: var(--text-main);
+}
+
+.sim-input-group { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+.form-input {
+    flex-grow: 1; background: var(--bg-page); border: 1px solid var(--border-color);
+    padding: 0.6rem 0.85rem; border-radius: 6px; font-family: var(--font-mono);
+    font-size: 0.875rem; color: var(--text-main);
+}
+.form-input:focus { outline: none; border-color: var(--brand-primary); }
+
+.sim-terminal {
+    background: #0D1117; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden;
+}
+.term-header {
+    background: #161B22; padding: 0.5rem 1rem; font-size: 0.75rem; font-weight: 600;
+    color: var(--text-muted); border-bottom: 1px solid var(--border-color); text-transform: uppercase;
+}
+.term-body { height: 250px; overflow-y: auto; padding: 1rem; font-family: var(--font-mono); font-size: 0.8125rem; color: #E6EDF3; }
+.log-entry { margin-bottom: 0.35rem; }
+.text-success { color: var(--color-green); }
+.text-danger { color: var(--color-red); }
+
+/* -------------------------------
+   AI ASSISTANT
+---------------------------------- */
+.ai-panel .ai-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 3rem; text-align: center; }
+.icon-large { font-size: 3rem; color: var(--border-color); margin-bottom: 1rem; }
+.ai-response-box { background: var(--bg-surface-hover); border: 1px solid var(--border-color-light); border-radius: 8px; padding: 1.5rem; min-height: 250px; font-family: var(--font-base); line-height: 1.6; }

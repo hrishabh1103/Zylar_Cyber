@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zylar Lite Dashboard</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+    <div class="cyber-grid"></div>
+    
+    <!-- Auth/Init Modal -->
+    <div id="init-modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>System Authentication</h2>
+            </div>
+            <div class="modal-body">
+                <p>Welcome to Zylar Lite.</p>
+                <p class="modal-subtext">Click below to initialize local telemetry engine.</p>
+                <button class="btn btn-primary auth-btn" onclick="startKautilyamEngine()">Authorize Session</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Layout (Sidebar + Content) -->
+    <div class="app-layout" id="main-dashboard" style="display: none;">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">K</div>
+                <div class="brand-text">Zylar Lite</div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">Overview</div>
+                <a href="#" class="nav-item active" onclick="switchTab('dashboard', this); return false;">
+                    <i class="ph ph-squares-four"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" onclick="switchTab('threat', this); return false;">
+                    <i class="ph ph-shield-warning"></i> Threat Intel
+                </a>
+                <a href="#" class="nav-item" onclick="toggleDrawer(); return false;">
+                    <i class="ph ph-terminal"></i> Simulation Sandbox
+                </a>
+                
+                <div class="nav-section-title">Data</div>
+                <a href="#" class="nav-item" onclick="switchTab('reports', this); return false;">
+                    <i class="ph ph-chart-bar"></i> Reports
+                </a>
+                <a href="#" class="nav-item" onclick="switchTab('contacts', this); return false;">
+                    <i class="ph ph-users"></i> Contacts
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button id="theme-toggle" class="btn btn-outline full-width" onclick="toggleTheme()">
+                    <i class="ph ph-moon"></i> <span id="theme-text">Dark Theme</span>
+                </button>
+                <div class="user-profile">
+                    <div class="user-avatar">AD</div>
+                    <div class="user-info">
+                        <span class="user-name">Admin User</span>
+                        <span class="user-role">Superadmin</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="main-content">
+            
+            <!-- Top Header Area -->
+            <header class="content-header">
+                <div class="header-search">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Search logs, IPs, or events...">
+                </div>
+                <div class="header-actions">
+                    <span class="status-badge"><span class="status-indicator"></span> Operational</span>
+                    <button class="icon-btn"><i class="ph ph-bell"></i></button>
+                    <button class="icon-btn"><i class="ph ph-gear"></i></button>
+                </div>
+            </header>
+
+            <div class="scroll-area">
+                
+                <!-- View: Dashboard -->
+                <div id="view-dashboard" class="tab-view" style="display: block;">
+                    
+                    <!-- Overview Banner -->
+                    <div class="overview-banner panel">
+                        <div class="banner-content">
+                            <h1 id="page-title">Good evening, Admin.</h1>
+                            <p class="text-muted">The system is secure. Live telemetry is flowing normally.</p>
+                        </div>
+                    </div>
+
+                    <!-- Bento Box Grid -->
+                    <div class="bento-grid">
+                        
+                        <!-- Primary KPIs -->
+                        <div class="bento-card featured kpi-total">
+                            <div class="kpi-header">
+                                <span class="kpi-label">Total Events</span>
+                                <i class="ph ph-activity text-blue"></i>
+                            </div>
+                            <div class="kpi-val" id="stats-total">0</div>
+                            <div class="kpi-chart-mockup blue-gradient"></div>
+                        </div>
+                        
+                        <div class="bento-card featured kpi-threat">
+                            <div class="kpi-header">
+                                <span class="kpi-label">High-Risk Events</span>
+                                <i class="ph ph-warning-circle text-red"></i>
+                            </div>
+                            <div class="kpi-val text-red" id="stats-threats">0</div>
+                            <div class="kpi-chart-mockup red-gradient"></div>
+                        </div>
+
+                        <!-- Secondary KPIs -->
+                        <div class="bento-card small-kpi">
+                            <span class="kpi-label">Brute Scans</span>
+                            <div class="kpi-val" id="stats-bruteforce">0</div>
+                        </div>
+                        <div class="bento-card small-kpi">
+                            <span class="kpi-label">Port Scans</span>
+                            <div class="kpi-val" id="stats-portscan">0</div>
+                        </div>
+                        <div class="bento-card small-kpi">
+                            <span class="kpi-label">Ransomware</span>
+                            <div class="kpi-val" id="stats-ransomware">0</div>
+                        </div>
+                        <div class="bento-card small-kpi">
+                            <span class="kpi-label">C2 Beacons</span>
+                            <div class="kpi-val" id="stats-c2">0</div>
+                        </div>
+                        
+                        <!-- Telemetry Table (spans full width bottom) -->
+                        <div class="bento-card panel data-panel table-span">
+                            <div class="panel-header">
+                                <h2>Live Threat Telemetry</h2>
+                                <button class="btn btn-small btn-outline" onclick="downloadReport()">Export CSV</button>
+                            </div>
+                            <div class="panel-body p-0">
+                                <table class="data-table" id="logs-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>Source IP</th>
+                                            <th>User Context</th>
+                                            <th>Classification</th>
+                                            <th>Risk Score</th>
+                                            <th>Mitigation</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="threat-body">
+                                        <!-- Rows injected via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- View: Contacts -->
+                <div id="view-contacts" class="tab-view" style="display: none;">
+                    <div class="panel">
+                        <div class="panel-body">
+                            <p class="text-muted">No contacts or identities flagged in the active directory.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View: Threat Intel -->
+                <div id="view-threat" class="tab-view" style="display: none;">
+                    <div class="panel ai-panel">
+                        <div class="panel-header flex-between">
+                            <h2>Agentic AI Security Assistant</h2>
+                            <button class="btn btn-primary" id="btn-generate-strategy" onclick="generateStrategy()">
+                                <i class="ph ph-magic-wand"></i> Generate Strategy
+                            </button>
+                        </div>
+                        <div class="panel-body">
+                            <div id="ai-response-box" class="ai-response-box">
+                                <div class="ai-placeholder">
+                                    <i class="ph ph-robot icon-large"></i>
+                                    <p class="text-muted">Click the button above to analyze the current dashboard telemetry and generate a context-aware safety strategy.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View: Reports -->
+                <div id="view-reports" class="tab-view" style="display: none;">
+                    <div class="panel chart-panel">
+                        <div class="panel-header flex-between">
+                            <h2>Threat Distribution Report</h2>
+                            <button class="btn btn-outline" onclick="downloadReport()">Download Report</button>
+                        </div>
+                        <div class="panel-body chart-container">
+                            <div style="width: 400px; height: 400px; margin: 0 auto;">
+                                <canvas id="attackTypeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+        
+        <!-- Sliding Drawer: Simulation Sandbox -->
+        <div id="simulation-drawer" class="drawer-panel">
+            <div class="drawer-header">
+                <h2>Simulation Sandbox</h2>
+                <button class="icon-btn" onclick="toggleDrawer()"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="drawer-body">
+                <p class="sim-help">Supported payloads: <br/><code>ssh-brute</code> <code>portscan</code> <code>ransomware</code> <code>c2-connect</code></p>
+                
+                <div class="sim-input-group">
+                    <input type="text" id="simulation-command" class="form-input" placeholder="e.g. ssh-brute 192.168.1.50 root">
+                    <button id="btn-run-sim" class="btn btn-primary">Execute</button>
+                </div>
+                
+                <div class="sim-terminal">
+                    <div class="term-header">Terminal Output</div>
+                    <div id="simulation-output" class="term-body">
+                        <div class="log-entry text-muted">Awaiting connection...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Drawer Overlay -->
+        <div id="drawer-overlay" onclick="toggleDrawer()"></div>
+
+    </div>
+
+    <script src="app.js?v=5"></script>
+</body>
+</html>
